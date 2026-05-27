@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Financeira PME | Amílcar Cunha Xavier - Transforme Seu Negócio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: #0f1419;
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Variables de Cor */
+        :root {
+            --navy: #0f1419;
+            --navy-light: #1a2332;
+            --gold: #d4a574;
+            --gold-dark: #b8860b;
+            --orange: #e67e22;
+            --text-light: #e8e8e8;
+            --text-muted: #b0b0b0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 2rem 0;
+            border-bottom: 3px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        .header-cta {
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: var(--navy);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-family: 'Lora', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2f4a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--gold);
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: var(--navy);
+            padding: 1.2rem 3rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            border: none;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.5);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(230, 126, 34, 0.08));
+            border: 2px solid var(--gold);
+            padding: 3rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card ul {
+            list-style: none;
+        }
+
+        .hero-card li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .hero-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Story Section */
+        .story {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .story-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .story-highlight {
+            background: rgba(212, 165, 116, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .story-highlight strong {
+            color: var(--gold);
+        }
+
+        .story-visual {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(230, 126, 34, 0.1));
+            padding: 3rem;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            text-align: center;
+        }
+
+        .story-visual h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .story-visual p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--navy-light);
+            padding: 6rem 2rem;
+        }
+
+        .services h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--gold);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.08), rgba(230, 126, 34, 0.05));
+            border: 2px solid var(--gold);
+            padding: 2.5rem;
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.25);
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.12), rgba(230, 126, 34, 0.08));
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2f4a 100%);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(212, 165, 116, 0.05);
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(212, 165, 116, 0.1);
+            border-color: var(--orange);
+            box-shadow: 0 0 15px rgba(212, 165, 116, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: var(--navy);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Lora', serif;
+        }
+
+        .form-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.5);
+        }
+
+        .form-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1.5rem auto;
+        }
+
+        .footer-contact {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+            }
+
+            .header-cta {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .hero::before {
+                width: 500px;
+                height: 500px;
+                right: -30%;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            padding: 2rem;
+            background: rgba(212, 165, 116, 0.15);
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div>
+                <div class="logo">Amílcar Cunha Xavier</div>
+                <div class="logo-subtitle">Consultoria Financeira Estratégica</div>
+            </div>
+            <button class="header-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">
+                Solicitar Consulta
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transforme a Saúde Financeira<span class="highlight">do Seu Negócio</span></h1>
+                <p class="hero-subtitle">
+                    Consultoria estratégica em gestão financeira para PME e negócios em Angola. 
+                    Elimine dívidas, optimize custos e construa uma base sólida para crescimento sustentável.
+                </p>
+                <button class="cta-button" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">
+                    Começar Agora
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h3>Por Que Escolher</h3>
+                    <ul>
+                        <li>+10 anos de experiência em educação financeira</li>
+                        <li>Metodologia testada em PME angolanas</li>
+                        <li>Resultados mensuráveis e documentados</li>
+                        <li>Suporte contínuo e personalizado</li>
+                        <li>Foco em disciplina, não apenas conhecimento</li>
+                        <li>Compreensão profunda do mercado local</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="story-content">
+            <h2>Minha História</h2>
+            <p>
+                Sou Amílcar, educador financeiro e professor de Matemática com mais de uma década de experiência. 
+                Mas nem sempre foi assim.
+            </p>
+            <p>
+                Anos atrás, eu estava preso a uma armadilha de dívidas e má gestão financeira. Salário consumido 
+                por compromissos que não compreendia. Essa experiência —dolorosa e real— transformou-se na minha 
+                maior vantagem como consultor.
+            </p>
+            <div class="story-highlight">
+                <strong>Disciplina vence conhecimento.</strong> 
+                Aprendi que a maioria das pessoas não precisa de mais informação sobre finanças. Precisam de 
+                <strong>estrutura, responsabilidade e mentalidade</strong> para tomar decisões certas.
+            </div>
+            <p>
+                Hoje, ajudo proprietários e gestores de negócios em Angola a:
+            </p>
+            <ul style="list-style-position: inside; color: var(--text-muted); margin-top: 1rem;">
+                <li>✓ Controlar fluxo de caixa com precisão</li>
+                <li>✓ Eliminar dívidas estrategicamente</li>
+                <li>✓ Otimizar alocação de recursos</li>
+                <li>✓ Construir reservas e patrimônio</li>
+                <li>✓ Tomar decisões financeiras alinhadas com objetivos</li>
+            </ul>
+        </div>
+        <div class="story-visual">
+            <h3>10+</h3>
+            <p>Anos de Experiência em Educação Financeira</p>
+            <div class="footer-divider"></div>
+            <p style="margin-top: 2rem; font-size: 0.9rem;">
+                Transformando mentalidades e criando bases sólidas para negócios duradouros
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2>Serviços</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Consultoria Financeira</h3>
+                <p>
+                    Diagnóstico completo das finanças do seu negócio. Identificação de vazamentos, 
+                    oportunidades de economias e estratégias de otimização customizadas.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>Gestão de Fluxo de Caixa</h3>
+                <p>
+                    Implementação de sistemas e processos para controlar entradas e saídas. 
+                    Previsão de necessidades e melhor gestão do capital de giro.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>Eliminação de Dívidas</h3>
+                <p>
+                    Estratégia estruturada para sair da dívida. Negociação com credores, 
+                    planos de pagamento realistas e mentalidade para não recair.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>Mentalidade Financeira</h3>
+                <p>
+                    Mudança dos padrões de pensamento que levam a decisões financeiras ruins. 
+                    Construção de hábitos e atitudes que geram riqueza duradoura.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>Planejamento Estratégico</h3>
+                <p>
+                    Alinhamento das finanças com objetivos de negócio. Definição de metas, 
+                    alocação de recursos e acompanhamento de resultados.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>Mentoria Contínua</h3>
+                <p>
+                    Suporte ongoing para implementar estratégias, resolver desafios e manter 
+                    a disciplina financeira ao longo do tempo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <h2>Começar Sua Transformação</h2>
+            <p class="form-subtitle">
+                Preencha o formulário abaixo e receba uma análise inicial gratuita do seu negócio
+            </p>
+            
+            <div class="success-message" id="successMessage">
+                <strong>Obrigado!</strong> Sua solicitação foi enviada com sucesso. 
+                Entraremos em contato dentro de 24 horas.
+            </div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" required placeholder="Seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefone / WhatsApp</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+244 9XX XXX XXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="business">Nome do Negócio</label>
+                    <input type="text" id="business" name="business" required placeholder="Sua empresa">
+                </div>
+
+                <div class="form-group">
+                    <label for="industry">Setor de Atividade</label>
+                    <select id="industry" name="industry" required>
+                        <option value="">Selecione um setor</option>
+                        <option value="retail">Varejo/Comércio</option>
+                        <option value="services">Serviços</option>
+                        <option value="manufacturing">Manufatura</option>
+                        <option value="technology">Tecnologia</option>
+                        <option value="consulting">Consultoria</option>
+                        <option value="other">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="challenge">Qual é seu maior desafio financeiro?</label>
+                    <input type="text" id="challenge" name="challenge" required 
+                           placeholder="Ex: Fluxo de caixa instável, dívidas altas...">
+                </div>
+
+                <button type="submit" class="form-button">Solicitar Consulta Gratuita</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-title">Amílcar Cunha Xavier</div>
+            <p class="footer-text">Consultoria Financeira Estratégica para PME e Negócios</p>
+            <div class="footer-divider"></div>
+            <p class="footer-contact">
+                📧 contato@amilcarcunhaxavier.com | 📱 +244 941 943 221 | 📍 Angola
+            </p>
+            <p class="footer-text" style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+                © 2026 Amílcar Cunha Xavier Consultoria. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                business: document.getElementById('business').value,
+                industry: document.getElementById('industry').value,
+                challenge: document.getElementById('challenge').value,
+                timestamp: new Date().toLocaleString('pt-BR')
+            };
+
+            // Log dos dados (em produção, você enviaria para um servidor)
+            console.log('Dados do Formulário:', formData);
+
+            // Exibir mensagem de sucesso
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Limpar formulário
+            this.reset();
+
+            // Esconder mensagem após 5 segundos
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Scroll para a mensagem de sucesso
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
